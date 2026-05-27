@@ -1,0 +1,21 @@
+{
+  "source": "sysmon_network_connection",
+  "events": [
+    {
+      "event_id": "net-3001",
+      "timestamp": "2026-05-19T09:14:31Z",
+      "category": "network",
+      "source": "Sysmon",
+      "event_type": "network_connection",
+      "host": "WS-FIN-014",
+      "user": "noor.khaled",
+      "process_id": 5152,
+      "image": "powershell.exe",
+      "destination_ip": "203.0.113.88",
+      "destination_host": "example-update.test",
+      "destination_port": 443,
+      "protocol": "tcp",
+      "timeline": true
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn SOC With Me Lab 02: suspicious PowerShell endpoint triage with synthetic process, script block, network, file, and EDR logs.">
+  <title>Learn SOC With Me - Lab 02</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Learn SOC With Me</p>
+      <h1>Lab 02 - Suspicious PowerShell Investigation</h1>
+    </div>
+    <div class="topbar-actions">
+      <span class="status-pill">Synthetic Data</span>
+      <a href="reports/report-template.md" target="_blank" rel="noreferrer">Report Template</a>
+      <a href="detections/sigma/office_spawns_hidden_powershell.yml" target="_blank" rel="noreferrer">Sigma Rule</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="alert-queue" aria-label="Alert queue">
+      <div class="panel-heading">
+        <p class="eyebrow">Queue</p>
+        <h2>Alerts</h2>
+      </div>
+      <div id="alertQueue" class="queue-list"></div>
+    </aside>
+
+    <section class="investigation" aria-label="Investigation workspace">
+      <div id="caseHeader" class="case-header"></div>
+
+      <section class="summary-grid" aria-label="Case summary">
+        <article>
+          <span>Affected Host</span>
+          <strong id="affectedHost">Loading</strong>
+        </article>
+        <article>
+          <span>Affected User</span>
+          <strong id="affectedUser">Loading</strong>
+        </article>
+        <article>
+          <span>Parent Process</span>
+          <strong id="parentProcess">Loading</strong>
+        </article>
+        <article>
+          <span>MITRE</span>
+          <strong id="mitreSummary">Loading</strong>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="Investigation tabs">
+        <button class="tab active" data-tab="timeline">Timeline</button>
+        <button class="tab" data-tab="process">Process Tree</button>
+        <button class="tab" data-tab="logs">Logs</button>
+        <button class="tab" data-tab="entities">Entities</button>
+        <button class="tab" data-tab="detections">Detections</button>
+      </nav>
+
+      <section id="timelinePanel" class="tab-panel active" aria-label="Timeline">
+        <div class="section-title">
+          <h2>Event Timeline</h2>
+          <p>Follow the chain from Office document open to suspicious PowerShell activity.</p>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section id="processPanel" class="tab-panel" aria-label="Process tree">
+        <div class="section-title">
+          <h2>Process Tree</h2>
+          <p>Parent/child process relationships are one of the strongest signals in this case.</p>
+        </div>
+        <div id="processTree" class="process-tree"></div>
+      </section>
+
+      <section id="logsPanel" class="tab-panel" aria-label="Logs">
+        <div class="section-title">
+          <h2>Related Logs</h2>
+          <p>Filter the synthetic endpoint events. Look for process, network, file, and EDR correlation.</p>
+        </div>
+        <div class="filters">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="process">Process</button>
+          <button class="filter" data-filter="powershell">PowerShell</button>
+          <button class="filter" data-filter="network">Network</button>
+          <button class="filter" data-filter="file">File</button>
+          <button class="filter" data-filter="edr">EDR</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Source</th>
+                <th>Host</th>
+                <th>User</th>
+                <th>Event</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody id="logTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="entitiesPanel" class="tab-panel" aria-label="Entities">
+        <div class="section-title">
+          <h2>Entities</h2>
+          <p>Review the user, host, process, and external indicator involved in the alert.</p>
+        </div>
+        <div id="entities" class="entity-grid"></div>
+      </section>
+
+      <section id="detectionsPanel" class="tab-panel" aria-label="Detections">
+        <div class="section-title">
+          <h2>Detection Logic</h2>
+          <p>Understand why the alert fired and how this behavior can be detected in a SIEM.</p>
+        </div>
+        <div id="detectionDetails" class="detection-details"></div>
+      </section>
+    </section>
+
+    <aside class="analyst-panel" aria-label="Analyst notebook">
+      <div class="panel-heading">
+        <p class="eyebrow">Notebook</p>
+        <h2>Triage Decision</h2>
+      </div>
+
+      <form id="triageForm" class="triage-form">
+        <label>
+          Verdict
+          <select id="verdict" required>
+            <option value="">Choose one</option>
+            <option value="false_positive">False Positive</option>
+            <option value="benign_true_positive">Benign True Positive</option>
+            <option value="suspicious_activity">Suspicious Activity</option>
+            <option value="confirmed_incident">Confirmed Incident</option>
+          </select>
+        </label>
+
+        <label>
+          Severity
+          <select id="severity" required>
+            <option value="">Choose one</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="critical">Critical</option>
+          </select>
+        </label>
+
+        <label>
+          Affected Host
+          <input id="answerHost" type="text" placeholder="Example: WS-FIN-014" autocomplete="off">
+        </label>
+
+        <label>
+          Affected User
+          <input id="answerUser" type="text" placeholder="Example: user.name" autocomplete="off">
+        </label>
+
+        <label>
+          Suspicious Parent Process
+          <input id="answerParent" type="text" placeholder="Example: EXCEL.EXE" autocomplete="off">
+        </label>
+
+        <label>
+          Suspicious Child Process
+          <input id="answerChild" type="text" placeholder="Example: powershell.exe" autocomplete="off">
+        </label>
+
+        <label>
+          Primary MITRE Technique
+          <select id="mitreTechnique" required>
+            <option value="">Choose one</option>
+            <option value="T1059.001">T1059.001 - PowerShell</option>
+            <option value="T1110.003">T1110.003 - Password Spraying</option>
+            <option value="T1041">T1041 - Exfiltration Over C2 Channel</option>
+            <option value="T1566.002">T1566.002 - Spearphishing Link</option>
+          </select>
+        </label>
+
+        <label>
+          Evidence Notes
+          <textarea id="notes" rows="6" placeholder="Write the evidence you would put in a SOC report."></textarea>
+        </label>
+
+        <button type="submit" class="primary-action">Check Triage</button>
+      </form>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+
+      <section class="hint-box">
+        <h3>Analyst Hint</h3>
+        <p>PowerShell alone is not always bad. The suspicious part is the full chain: Office parent process, hidden encoded PowerShell, external connection, temp file creation, and EDR alert.</p>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

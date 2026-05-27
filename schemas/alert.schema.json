@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/soc-alert.schema.json",
+  "title": "SOC Alert",
+  "type": "object",
+  "required": [
+    "alert_id",
+    "title",
+    "created_at",
+    "environment",
+    "alert_source",
+    "status",
+    "initial_severity",
+    "summary"
+  ],
+  "properties": {
+    "alert_id": { "type": "string" },
+    "title": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "environment": { "type": "string" },
+    "alert_source": { "type": "string" },
+    "status": { "type": "string" },
+    "initial_severity": {
+      "type": "string",
+      "enum": ["informational", "low", "medium", "high", "critical"]
+    },
+    "summary": { "type": "string" },
+    "detection_logic": { "type": "string" },
+    "threshold": { "type": "string" },
+    "time_window": { "type": "string" },
+    "false_positive_notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "triage_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

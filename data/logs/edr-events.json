@@ -1,0 +1,20 @@
+{
+  "source": "edr_alerts",
+  "events": [
+    {
+      "event_id": "edr-5001",
+      "timestamp": "2026-05-19T09:14:36Z",
+      "category": "edr",
+      "source": "Northstar EDR",
+      "event_type": "edr_detection",
+      "host": "WS-FIN-014",
+      "user": "noor.khaled",
+      "process_id": 5152,
+      "rule_name": "Office Child Process With Suspicious PowerShell",
+      "description": "EXCEL.EXE launched PowerShell with hidden encoded command and external download behavior.",
+      "action": "process_allowed_alert_generated",
+      "severity": "high",
+      "timeline": true
+    }
+  ]
+}

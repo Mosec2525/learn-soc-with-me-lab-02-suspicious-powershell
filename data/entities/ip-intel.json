@@ -1,0 +1,20 @@
+{
+  "indicators": [
+    {
+      "indicator": "203.0.113.88",
+      "type": "ipv4",
+      "purpose": "Simulated external staging host",
+      "reputation": "High risk in lab intelligence",
+      "confidence": "high",
+      "note": "Documentation-range IP used as the simulated external download destination."
+    },
+    {
+      "indicator": "example-update.test",
+      "type": "domain",
+      "purpose": "Simulated lure update domain",
+      "reputation": "Suspicious in lab intelligence",
+      "confidence": "high",
+      "note": "Reserved .test domain used for safe training."
+    }
+  ]
+}

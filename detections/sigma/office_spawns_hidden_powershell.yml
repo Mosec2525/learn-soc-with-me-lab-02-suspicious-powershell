@@ -1,0 +1,52 @@
+title: Office Spawns Hidden Or Encoded PowerShell
+id: d74f6bc2-7be4-4f48-a4a6-0c3ebc614e02
+status: experimental
+description: Detects Microsoft Office applications spawning PowerShell with suspicious flags commonly associated with malicious macro execution or script download behavior.
+author: Mohammad Almashahreh
+date: 2026-05-27
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1105/
+tags:
+  - attack.execution
+  - attack.command_and_control
+  - attack.t1059.001
+  - attack.t1105
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\EXCEL.EXE'
+      - '\WINWORD.EXE'
+      - '\POWERPNT.EXE'
+      - '\OUTLOOK.EXE'
+  selection_child:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_flags:
+    CommandLine|contains:
+      - '-EncodedCommand'
+      - '-enc'
+      - '-WindowStyle Hidden'
+      - '-ExecutionPolicy Bypass'
+      - 'DownloadString'
+      - 'Invoke-WebRequest'
+      - 'IEX'
+  condition: selection_parent and selection_child and selection_flags
+fields:
+  - UtcTime
+  - Computer
+  - User
+  - ParentImage
+  - Image
+  - CommandLine
+  - ProcessGuid
+  - ParentProcessGuid
+falsepositives:
+  - Approved Office automation signed and documented by IT
+  - Security testing from an approved endpoint
+  - Legacy business macro with known PowerShell dependency
+level: high

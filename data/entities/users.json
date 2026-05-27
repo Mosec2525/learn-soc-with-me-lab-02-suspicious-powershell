@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "username": "noor.khaled",
+      "display_name": "Noor Khaled",
+      "department": "Finance",
+      "role": "Accounts Payable Analyst",
+      "risk_note": "Opened Invoice_May2026.xlsm shortly before suspicious PowerShell execution."
+    }
+  ]
+}

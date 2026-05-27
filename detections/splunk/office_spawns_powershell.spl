@@ -1,0 +1,14 @@
+index=endpoint (sourcetype=sysmon OR sourcetype=edr)
+event_type=process_create
+(parent_image="*\\EXCEL.EXE" OR parent_image="*\\WINWORD.EXE" OR parent_image="*\\POWERPNT.EXE" OR parent_image="*\\OUTLOOK.EXE")
+(image="*\\powershell.exe" OR image="*\\pwsh.exe")
+(
+  command_line="*-EncodedCommand*" OR
+  command_line="*-enc*" OR
+  command_line="*-WindowStyle Hidden*" OR
+  command_line="*-ExecutionPolicy Bypass*" OR
+  command_line="*DownloadString*" OR
+  command_line="*Invoke-WebRequest*" OR
+  command_line="*IEX*"
+)
+| table _time host user parent_image image command_line process_id parent_process_id

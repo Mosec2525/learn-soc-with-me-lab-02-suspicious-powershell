@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/soc-endpoint-log-event.schema.json",
+  "title": "SOC Endpoint Log Event",
+  "type": "object",
+  "required": [
+    "event_id",
+    "timestamp",
+    "category",
+    "source",
+    "event_type",
+    "host",
+    "user"
+  ],
+  "properties": {
+    "event_id": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "category": {
+      "type": "string",
+      "enum": ["process", "powershell", "network", "file", "edr"]
+    },
+    "source": { "type": "string" },
+    "event_type": { "type": "string" },
+    "host": { "type": "string" },
+    "user": { "type": "string" },
+    "process_id": { "type": "number" },
+    "parent_process_id": { "type": "number" },
+    "image": { "type": "string" },
+    "parent_image": { "type": "string" },
+    "command_line": { "type": "string" },
+    "destination_ip": { "type": "string" },
+    "destination_host": { "type": "string" },
+    "destination_port": { "type": "number" },
+    "target_filename": { "type": "string" },
+    "timeline": { "type": "boolean" }
+  }
+}

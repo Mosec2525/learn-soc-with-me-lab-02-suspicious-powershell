@@ -1,0 +1,26 @@
+{
+  "alert_id": "NSF-SOC-2026-002",
+  "title": "Office spawned hidden encoded PowerShell with download behavior",
+  "created_at": "2026-05-19T09:14:39Z",
+  "environment": "Northstar Financial - Endpoint Security",
+  "alert_source": "EDR Behavioral Analytics",
+  "status": "New",
+  "initial_severity": "high",
+  "summary": "Microsoft Excel launched PowerShell with hidden window and encoded command options on a finance workstation. The PowerShell process connected to an external host, wrote a file in the user's temp directory, and triggered an EDR suspicious script alert.",
+  "detection_logic": "Detect Office processes spawning powershell.exe with hidden, no-profile, encoded, download, or temp-file execution behavior.",
+  "threshold": "Office parent process plus PowerShell child process plus suspicious command-line or script block behavior.",
+  "time_window": "2026-05-19T09:14:20Z to 2026-05-19T09:14:40Z",
+  "false_positive_notes": [
+    "Authorized macro automation signed by the organization",
+    "IT support script launched through a documented Office add-in",
+    "Security testing from an approved red-team workstation"
+  ],
+  "triage_questions": [
+    "Which host and user are affected?",
+    "What parent process launched PowerShell?",
+    "Which command-line flags are suspicious?",
+    "Did the process connect to an external host?",
+    "Was a file created in a suspicious location?",
+    "What containment actions are appropriate?"
+  ]
+}

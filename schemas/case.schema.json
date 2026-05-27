@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/soc-case.schema.json",
+  "title": "SOC Case",
+  "type": "object",
+  "required": [
+    "case_id",
+    "title",
+    "difficulty",
+    "estimated_time_minutes",
+    "alert_id",
+    "expected_verdict",
+    "expected_severity",
+    "mitre"
+  ],
+  "properties": {
+    "case_id": { "type": "string" },
+    "title": { "type": "string" },
+    "difficulty": {
+      "type": "string",
+      "enum": ["beginner", "intermediate", "advanced"]
+    },
+    "estimated_time_minutes": { "type": "number" },
+    "alert_id": { "type": "string" },
+    "expected_verdict": {
+      "type": "string",
+      "enum": [
+        "false_positive",
+        "benign_true_positive",
+        "suspicious_activity",
+        "confirmed_incident"
+      ]
+    },
+    "expected_severity": {
+      "type": "string",
+      "enum": ["informational", "low", "medium", "high", "critical"]
+    },
+    "mitre": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["technique_id", "name", "tactic"],
+        "properties": {
+          "technique_id": { "type": "string" },
+          "name": { "type": "string" },
+          "tactic": { "type": "string" }
+        }
+      }
+    }
+  }
+}

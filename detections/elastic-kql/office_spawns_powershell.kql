@@ -1,0 +1,18 @@
+event.category: "process" and event.type: "start" and
+process.parent.name: ("EXCEL.EXE" or "WINWORD.EXE" or "POWERPNT.EXE" or "OUTLOOK.EXE") and
+process.name: ("powershell.exe" or "pwsh.exe") and
+process.command_line: (
+  "*-EncodedCommand*" or
+  "*-enc*" or
+  "*-WindowStyle Hidden*" or
+  "*-ExecutionPolicy Bypass*" or
+  "*DownloadString*" or
+  "*Invoke-WebRequest*" or
+  "*IEX*"
+)
+
+/*
+Teaching note:
+Tune this with allowlists for approved macros, signed scripts, known IT automation,
+and managed software deployment workflows.
+*/

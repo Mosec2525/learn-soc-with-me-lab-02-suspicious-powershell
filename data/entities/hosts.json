@@ -1,0 +1,12 @@
+{
+  "hosts": [
+    {
+      "hostname": "WS-FIN-014",
+      "type": "workstation",
+      "owner": "noor.khaled",
+      "os": "Windows 11 Enterprise",
+      "edr_status": "EDR active, process allowed but alerted",
+      "note": "Synthetic finance workstation used for training."
+    }
+  ]
+}

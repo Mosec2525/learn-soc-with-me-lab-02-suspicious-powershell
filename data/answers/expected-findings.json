@@ -1,0 +1,31 @@
+{
+  "verdict": "confirmed_incident",
+  "severity": "high",
+  "affected_host": "WS-FIN-014",
+  "affected_user": "noor.khaled",
+  "parent_process": "EXCEL.EXE",
+  "child_process": "powershell.exe",
+  "primary_mitre": "T1059.001",
+  "mitre_techniques": [
+    "T1059.001",
+    "T1105",
+    "T1204.002"
+  ],
+  "evidence": [
+    "EXCEL.EXE opened a macro-enabled invoice file and spawned powershell.exe.",
+    "PowerShell ran with -NoProfile, -ExecutionPolicy Bypass, -WindowStyle Hidden, and -EncodedCommand.",
+    "PowerShell script block evidence shows IEX and DownloadString against an external URL.",
+    "PowerShell connected to example-update.test at 203.0.113.88 over TCP 443.",
+    "PowerShell created a script file in the user's temp directory.",
+    "EDR generated a high severity alert for Office child process with suspicious PowerShell."
+  ],
+  "recommended_actions": [
+    "Isolate WS-FIN-014 from the network.",
+    "Collect volatile process, network, and EDR telemetry.",
+    "Terminate suspicious powershell.exe if still running.",
+    "Quarantine Invoice_May2026.xlsm and nsf_update.ps1.",
+    "Reset credentials for noor.khaled if credential access is suspected.",
+    "Hunt for the same command line, domain, IP, hash, and filename across the environment.",
+    "Escalate to incident response for endpoint containment and malware analysis."
+  ]
+}

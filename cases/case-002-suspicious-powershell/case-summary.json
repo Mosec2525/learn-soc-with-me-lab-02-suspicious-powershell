@@ -1,0 +1,26 @@
+{
+  "case_id": "case-002-suspicious-powershell",
+  "title": "Suspicious PowerShell Investigation",
+  "difficulty": "beginner",
+  "estimated_time_minutes": 30,
+  "alert_id": "NSF-SOC-2026-002",
+  "expected_verdict": "confirmed_incident",
+  "expected_severity": "high",
+  "mitre": [
+    {
+      "technique_id": "T1059.001",
+      "name": "PowerShell",
+      "tactic": "Execution"
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "tactic": "Command and Control"
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "Malicious File",
+      "tactic": "Execution"
+    }
+  ]
+}

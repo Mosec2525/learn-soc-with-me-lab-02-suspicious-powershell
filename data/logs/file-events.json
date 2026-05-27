@@ -1,0 +1,19 @@
+{
+  "source": "sysmon_file_create",
+  "events": [
+    {
+      "event_id": "file-4001",
+      "timestamp": "2026-05-19T09:14:33Z",
+      "category": "file",
+      "source": "Sysmon",
+      "event_type": "file_create",
+      "host": "WS-FIN-014",
+      "user": "noor.khaled",
+      "process_id": 5152,
+      "image": "powershell.exe",
+      "target_filename": "C:\\Users\\noor.khaled\\AppData\\Local\\Temp\\nsf_update.ps1",
+      "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "timeline": true
+    }
+  ]
+}
